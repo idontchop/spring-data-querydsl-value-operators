@@ -79,6 +79,7 @@ class DateTimePathExpressionProviderImpl extends BaseExpressionProvider<DateTime
 
     private boolean isDate(String dateString) {
         try {
+            System.out.println("\n\n\n" + dateString);
             ZonedDateTime.parse(dateString, DateTimeFormatter.ISO_ZONED_DATE_TIME);
             return true;
         } catch (DateTimeParseException iae) {
