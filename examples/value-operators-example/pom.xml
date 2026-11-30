@@ -1,0 +1,101 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!--
+	Example application and developer test vehicle for spring-data-querydsl-value-operators.
+	Not part of the published library: it has its own parent and is never deployed.
+	See ../../DEVELOPMENT.md.
+-->
+<project xmlns="http://maven.apache.org/POM/4.0.0"
+	xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+	xsi:schemaLocation="http://maven.apache.org/POM/4.0.0 https://maven.apache.org/xsd/maven-4.0.0.xsd">
+	<modelVersion>4.0.0</modelVersion>
+
+	<!-- Matches the Spring Boot line the library version below was built against. -->
+	<parent>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-parent</artifactId>
+		<version>3.4.13</version>
+		<relativePath/>
+	</parent>
+
+	<groupId>com.idontchop</groupId>
+	<artifactId>value-operators-example</artifactId>
+	<version>0.0.1-SNAPSHOT</version>
+	<name>Value Operators Example</name>
+	<description>Runnable example and test vehicle for spring-data-querydsl-value-operators</description>
+
+	<properties>
+		<java.version>21</java.version>
+		<!-- Library under test. Override with -Dvalue-operators.version=... to use a locally installed build. -->
+		<value-operators.version>0.2.0</value-operators.version>
+		<!-- OpenFeign Querydsl version the library version above was built against.
+			 Not named querydsl.version: Boot uses that property for the com.querydsl BOM. -->
+		<openfeign-querydsl.version>6.8</openfeign-querydsl.version>
+		<maven.deploy.skip>true</maven.deploy.skip>
+	</properties>
+
+	<dependencies>
+		<dependency>
+			<groupId>com.idontchop</groupId>
+			<artifactId>spring-data-querydsl-value-operators</artifactId>
+			<version>${value-operators.version}</version>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-web</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-jpa</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-data-rest</artifactId>
+		</dependency>
+		<dependency>
+			<groupId>io.github.openfeign.querydsl</groupId>
+			<artifactId>querydsl-jpa</artifactId>
+			<version>${openfeign-querydsl.version}</version>
+		</dependency>
+		<dependency>
+			<groupId>com.h2database</groupId>
+			<artifactId>h2</artifactId>
+			<scope>runtime</scope>
+		</dependency>
+
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-test</artifactId>
+			<scope>test</scope>
+		</dependency>
+	</dependencies>
+
+	<build>
+		<plugins>
+			<plugin>
+				<groupId>org.apache.maven.plugins</groupId>
+				<artifactId>maven-compiler-plugin</artifactId>
+				<configuration>
+					<!-- Generates the Querydsl Q-classes (QEmployee, ...) from the JPA entities. -->
+					<annotationProcessorPaths>
+						<path>
+							<groupId>io.github.openfeign.querydsl</groupId>
+							<artifactId>querydsl-apt</artifactId>
+							<version>${openfeign-querydsl.version}</version>
+							<classifier>jpa</classifier>
+						</path>
+						<path>
+							<groupId>jakarta.persistence</groupId>
+							<artifactId>jakarta.persistence-api</artifactId>
+							<version>${jakarta-persistence.version}</version>
+						</path>
+					</annotationProcessorPaths>
+				</configuration>
+			</plugin>
+			<plugin>
+				<groupId>org.springframework.boot</groupId>
+				<artifactId>spring-boot-maven-plugin</artifactId>
+			</plugin>
+		</plugins>
+	</build>
+</project>
