@@ -1,0 +1,23 @@
+spring:
+  application:
+    name: value-operators-example
+  datasource:
+    url: jdbc:h2:mem:example;DB_CLOSE_DELAY=-1
+  jpa:
+    hibernate:
+      ddl-auto: create-drop
+    # Load data.sql after Hibernate creates the schema.
+    defer-datasource-initialization: true
+    open-in-view: false
+    show-sql: true
+  data:
+    rest:
+      base-path: /api
+  h2:
+    console:
+      enabled: true
+
+logging:
+  level:
+    # DEBUG in the library (0.2.0) logs every bean at startup; enable it only when needed.
+    com.idontchop.spring.data.querydsl.value.operators: INFO

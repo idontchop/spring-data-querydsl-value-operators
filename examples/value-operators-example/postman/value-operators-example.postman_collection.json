@@ -1,0 +1,1150 @@
+{
+  "info": {
+    "name": "spring-data-querydsl-value-operators example",
+    "description": "Value operator queries against the example app. Start it with `mvn -f examples/value-operators-example spring-boot:run`. See DEVELOPMENT.md.",
+    "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json"
+  },
+  "variable": [
+    {
+      "key": "baseUrl",
+      "value": "http://localhost:8080"
+    }
+  ],
+  "item": [
+    {
+      "name": "Controller (/employees)",
+      "item": [
+        {
+          "name": "Strings",
+          "item": [
+            {
+              "name": "All employees (no filter)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": []
+                }
+              }
+            },
+            {
+              "name": "Equals (implicit eq)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?lastName=Smith",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "Smith"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Implicit OR between repeated params",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?lastName=Smith&lastName=Hopper",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "Smith"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Hopper"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Case-insensitive startsWith",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?lastName=ci(startsWith(sm))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "ci(startsWith(sm))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Kebab-case starts-with",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?firstName=starts-with(Al)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "firstName",
+                      "value": "starts-with(Al)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "endsWith",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?email=endsWith(.org)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "endsWith(.org)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "contains",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?email=contains(corp)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "contains(corp)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Negation",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?firstName=not(startsWith(J))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "firstName",
+                      "value": "not(startsWith(J))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Regex matches",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?lastName=matches(^T.*s$)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "matches(^T.*s$)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Numbers",
+          "item": [
+            {
+              "name": "Greater than or equal",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?salary=gte(150000)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "gte(150000)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Range with AND",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?salary=gt(90000)&salary=and(lt(140000))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "gt(90000)"
+                    },
+                    {
+                      "key": "salary",
+                      "value": "and(lt(140000))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Not equal",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?salary=ne(72000)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "ne(72000)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Unsupported operator (500 in 0.2.0; 400 after the redesign)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?salary=contains(1)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "contains(1)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Enums",
+          "item": [
+            {
+              "name": "contains",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?status=contains(LEAVE)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "contains(LEAVE)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Case-insensitive startsWith",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?status=ci(startsWith(term))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "ci(startsWith(term))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Equals (500 in 0.2.0: enum eq bug)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?status=eq(ON_LEAVE)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "eq(ON_LEAVE)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dates",
+          "item": [
+            {
+              "name": "Hired before 2015",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?hiredOn=lt(2015-01-01)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "hiredOn",
+                      "value": "lt(2015-01-01)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Hired in 2017 or later",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?hiredOn=gte(2017-01-01)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "hiredOn",
+                      "value": "gte(2017-01-01)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Nested and collections",
+          "item": [
+            {
+              "name": "Nested: department.name",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?department.name=eq(Sales)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "department.name",
+                      "value": "eq(Sales)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Nested: department.location contains",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?department.location=ci(contains(new))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "department.location",
+                      "value": "ci(contains(new))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Collection alias: skills.name",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?skills.name=eq(java)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "skills.name",
+                      "value": "eq(java)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Collection alias: skills.years",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?skills.years=gte(30)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "skills.years",
+                      "value": "gte(30)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paging and sorting",
+          "item": [
+            {
+              "name": "Operators + page/size/sort",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/employees?salary=gte(80000)&page=0&size=3&sort=salary,desc",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "gte(80000)"
+                    },
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "3"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "salary,desc"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "name": "Spring Data REST (/api/employees)",
+      "item": [
+        {
+          "name": "Strings",
+          "item": [
+            {
+              "name": "All employees (no filter)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": []
+                }
+              }
+            },
+            {
+              "name": "Equals (implicit eq)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?lastName=Smith",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "Smith"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Implicit OR between repeated params",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?lastName=Smith&lastName=Hopper",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "Smith"
+                    },
+                    {
+                      "key": "lastName",
+                      "value": "Hopper"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Case-insensitive startsWith",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?lastName=ci(startsWith(sm))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "ci(startsWith(sm))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Kebab-case starts-with",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?firstName=starts-with(Al)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "firstName",
+                      "value": "starts-with(Al)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "endsWith",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?email=endsWith(.org)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "endsWith(.org)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "contains",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?email=contains(corp)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "email",
+                      "value": "contains(corp)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Negation",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?firstName=not(startsWith(J))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "firstName",
+                      "value": "not(startsWith(J))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Regex matches",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?lastName=matches(^T.*s$)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "lastName",
+                      "value": "matches(^T.*s$)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Numbers",
+          "item": [
+            {
+              "name": "Greater than or equal",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?salary=gte(150000)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "gte(150000)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Range with AND",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?salary=gt(90000)&salary=and(lt(140000))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "gt(90000)"
+                    },
+                    {
+                      "key": "salary",
+                      "value": "and(lt(140000))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Not equal",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?salary=ne(72000)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "ne(72000)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Unsupported operator (500 in 0.2.0; 400 after the redesign)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?salary=contains(1)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "contains(1)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Enums",
+          "item": [
+            {
+              "name": "contains",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?status=contains(LEAVE)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "contains(LEAVE)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Case-insensitive startsWith",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?status=ci(startsWith(term))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "ci(startsWith(term))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Equals (500 in 0.2.0: enum eq bug)",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?status=eq(ON_LEAVE)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "status",
+                      "value": "eq(ON_LEAVE)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Dates",
+          "item": [
+            {
+              "name": "Hired before 2015",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?hiredOn=lt(2015-01-01)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "hiredOn",
+                      "value": "lt(2015-01-01)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Hired in 2017 or later",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?hiredOn=gte(2017-01-01)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "hiredOn",
+                      "value": "gte(2017-01-01)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Nested and collections",
+          "item": [
+            {
+              "name": "Nested: department.name",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?department.name=eq(Sales)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "department.name",
+                      "value": "eq(Sales)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Nested: department.location contains",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?department.location=ci(contains(new))",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "department.location",
+                      "value": "ci(contains(new))"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Collection alias: skills.name",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?skills.name=eq(java)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "skills.name",
+                      "value": "eq(java)"
+                    }
+                  ]
+                }
+              }
+            },
+            {
+              "name": "Collection alias: skills.years",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?skills.years=gte(30)",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "skills.years",
+                      "value": "gte(30)"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        },
+        {
+          "name": "Paging and sorting",
+          "item": [
+            {
+              "name": "Operators + page/size/sort",
+              "request": {
+                "method": "GET",
+                "header": [],
+                "url": {
+                  "raw": "{{baseUrl}}/api/employees?salary=gte(80000)&page=0&size=3&sort=salary,desc",
+                  "host": [
+                    "{{baseUrl}}"
+                  ],
+                  "path": [
+                    "api",
+                    "employees"
+                  ],
+                  "query": [
+                    {
+                      "key": "salary",
+                      "value": "gte(80000)"
+                    },
+                    {
+                      "key": "page",
+                      "value": "0"
+                    },
+                    {
+                      "key": "size",
+                      "value": "3"
+                    },
+                    {
+                      "key": "sort",
+                      "value": "salary,desc"
+                    }
+                  ]
+                }
+              }
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

@@ -627,6 +627,8 @@ Note that when this _BeanPostProcessor_ is enabled, _QuerydslHttpRequestContextA
 Example application  demonstrates the [usage](https://bitbucket.org/gt_tech/spring-data-querydsl-value-operators/src/master/examples/mongodb-spring-data-querydsl-value-operators-example/src/main/java/org/bitbucket/gt_tech/spring/data/querydsl/value/operators/example/spring/QueryDslValueOperatorsConfig.java?at=master) of this _BeanPostProcessor_ through **_querydslPredicateArgumentResolverBeanPostProcessor(..)_** method/bean.
 
 # Example applications
+* A runnable JPA example (plain controller and Spring Data REST endpoints, with a Postman collection) is in [examples/value-operators-example](examples/value-operators-example). See [DEVELOPMENT.md](DEVELOPMENT.md) for how to run it.
+
 * An end to end application built for MongoDB is provided [here](https://bitbucket.org/gt_tech/spring-data-querydsl-value-operators/src/master/examples/mongodb-spring-data-querydsl-value-operators-example/?at=master)
 
 * For JPA based example, readers are advised to look at Integration test - [UsersSearchIT](https://bitbucket.org/gt_tech/spring-data-querydsl-value-operators/src/master/querydsl-value-operators/src/test/java/org/bitbucket/gt_tech/spring/data/querydsl/value/operators/integration/tests/UsersSearchIT.java?at=master) in core library. The entire supporting classes for integration test are in [this package](https://bitbucket.org/gt_tech/spring-data-querydsl-value-operators/src/master/querydsl-value-operators/src/test/java/org/bitbucket/gt_tech/spring/data/querydsl/value/operators/integration/?at=master). Integration test can be directly invoked in IDE or if executed via Maven **_integration-tests_** profile must be activated.
@@ -635,6 +637,8 @@ Example application  demonstrates the [usage](https://bitbucket.org/gt_tech/spri
 Have a bug or a feature request? Please use [issue tracker](https://bitbucket.org/gt_tech/spring-data-querydsl-value-operators/issues?status=new&status=open) to raise a request.
 
 # Contributing
+See [DEVELOPMENT.md](DEVELOPMENT.md) to run the example app and test changes by hand.
+
 Contributions are highly appreciated, it is encouraged to submit a [PULL request](https://bitbucket.org/gt_tech/spring-data-querydsl-value-operators/pull-requests/).
 Contributors must ensure that existing test cases pass (or are modified to adjust to their changes) and appropriate documentation changes are accompanied with pull request.
 For integration tests, _integration-tests_ maven profile must be activated during build process.
